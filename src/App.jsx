@@ -1,16 +1,25 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { fetchAllCountries } from './services/countriesApi'
 
 function App() {
+  const [countries, setCountries] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
   useEffect(() => {
     fetchAllCountries()
-      .then((data) => console.log(data.length))
-      .catch((error) => console.log('Error:', error.message))
+      .then((data) => setCountries(data))
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false))
   }, [])
+
+  if (loading) return <p>Loading countries...</p>
+  if (error) return <p>Something went wrong: {error}</p>
 
   return (
     <div>
       <h1>Country Explorer</h1>
+      <p>Loaded {countries.length} countries</p>
     </div>
   )
 }
