@@ -5,16 +5,18 @@ function CountryCard({ country }){
     const flag = country.flag?.url_png
 
     return (
-        <div>
+        <div className="Country-Card">
             {flag ? (
-                <img src={flag} alt={`Flag of ${name}`} width="200"/>   
+                <img src={flag} alt={`Flag of ${name}`} />   
             ) : (
-                <p> No flag available</p>
+                <div className="no-flag">No flag available</div>
             )}
+            <div className = "CountaryCard-body">
             <h2>{name}</h2>
             <p>Region: {country.region}</p>
             <p>Capital: {capital}</p>
             <p>Population: {population}</p>
+            </div>
         </div>
     )
 }
