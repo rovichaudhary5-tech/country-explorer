@@ -15,3 +15,17 @@ export async function fetchCountriesPage(offset = 0){
     const json = await response.json()
     return json.data
 }
+export async function fetchAllCountries() {
+  const countries = []
+  let offset = 0
+  let hasMore = true
+
+  while (hasMore) {
+    const page = await fetchCountriesPage(offset)
+    countries.push(...page.objects)
+    hasMore = page.meta.more
+    offset += page.meta.limit
+  }
+
+  return countries
+}
