@@ -20,7 +20,11 @@ function App() {
   return (
     <div>
       <h1>Country Explorer</h1>
-      <CountryCard country={countries[0]} />
+      <div className="country-grid">
+        {countries.map((country) => (
+          <CountryCard key={country.codes.alpha_3} country={country} />
+        ))}
+      </div>
     </div>
   )
 }
