@@ -1,4 +1,4 @@
-const BASE URL = 'https://restcountries.com/countries/v5'
+const BASE_URL = 'https://api.restcountries.com/countries/v5'
 const API_KEY = import.meta.env.VITE_RC_KEY
 
 export async function fetchCountriesPage(offset = 0){
