@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { fetchAllCountries } from './services/countriesApi'
+import CountryCard from './components/CountryCard'
 
 function App() {
   const [countries, setCountries] = useState([])
@@ -19,7 +20,7 @@ function App() {
   return (
     <div>
       <h1>Country Explorer</h1>
-      <p>Loaded {countries.length} countries</p>
+      <CountryCard country={countries[0]} />
     </div>
   )
 }
