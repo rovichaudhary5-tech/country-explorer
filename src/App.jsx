@@ -7,6 +7,7 @@ function App() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [search, setSearch] = useState('')
+  const [region, setRegion] = useState('')
 
   useEffect(() => {
     fetchAllCountries()
@@ -17,9 +18,13 @@ function App() {
 
   if (loading) return <p>Loading countries...</p>
   if (error) return <p>Something went wrong: {error}</p>
-  const filteredCountries = countries.filter((country) =>
-    country.names.common.toLowerCase().includes(search.toLowerCase())
-  )
+  const filteredCountries = countries.filter((country) => {
+    const matchesSearch = country.names.common
+      .toLowerCase()
+      .includes(search.toLowerCase())
+    const matchesRegion = region === '' || country.region === region
+    return matchesSearch && matchesRegion
+  })
   return (
     <div>
       <h1>Country Explorer</h1>
@@ -29,6 +34,14 @@ function App() {
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
+      <select value={region} onChange={(e) => setRegion(e.target.value)}>
+        <option value="">All regions</option>
+        <option value="Africa">Africa</option>
+        <option value="Americas">Americas</option>
+        <option value="Asia">Asia</option>
+        <option value="Europe">Europe</option>
+        <option value="Oceania">Oceania</option>
+      </select>
       <div className="country-grid">
         {filteredCountries.map((country) => (
           <CountryCard key={country.codes?.alpha_3 || country.names.common} country={country} />
