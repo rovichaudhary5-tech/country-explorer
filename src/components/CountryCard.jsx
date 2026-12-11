@@ -11,7 +11,7 @@ function CountryCard({ country }){
             ) : (
                 <div className="no-flag">No flag available</div>
             )}
-            <div className = "countarycard-body">
+            <div className = "countary-card-body">
             <h2>{name}</h2>
             <p>Region: {country.region}</p>
             <p>Capital: {capital}</p>

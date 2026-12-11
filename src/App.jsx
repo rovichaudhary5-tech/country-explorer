@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { fetchAllCountries } from './services/countriesApi'
-import CountryCard from './components/countrycard'
+import CountryCard from './components/CountryCard'
 
 function App() {
   const [countries, setCountries] = useState([])
