@@ -28,6 +28,7 @@ function App() {
   return (
     <div>
       <h1>Country Explorer</h1>
+      <div>
       <input
         type="text"
         placeholder="Search for a country..."
@@ -42,11 +43,16 @@ function App() {
         <option value="Europe">Europe</option>
         <option value="Oceania">Oceania</option>
       </select>
-      <div className="country-grid">
-        {filteredCountries.map((country) => (
-          <CountryCard key={country.codes?.alpha_3 || country.names.common} country={country} />
-        ))}
       </div>
+      {filteredCountries.length === 0 ? (
+        <p className="no-results">No countries found.</p>
+      ) : (
+        <div className="country-grid">
+          {filteredCountries.map((country) => (
+            <CountryCard key={country.codes?.alpha_3 || country.names.common} country={country} />
+          ))}
+        </div>
+      )}
     </div>
   )
 }
