@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { fetchAllCountries } from './services/countriesApi'
-import CountryCard from './components/CountryCard'
+import CountryCard from './components/countrycard'
 
 function App() {
   const [countries, setCountries] = useState([])
@@ -22,7 +22,7 @@ function App() {
       <h1>Country Explorer</h1>
       <div className="country-grid">
         {countries.map((country) => (
-          <CountryCard key={country.codes.alpha_3} country={country} />
+          <CountryCard key={country.codes?.alpha_3 || country.names.common} country={country} />
         ))}
       </div>
     </div>
