@@ -28,7 +28,7 @@ function Home() {
   return (
     <div>
       <h1>Country Explorer</h1>
-      <div>
+      <div className="controls">
       <input
         type="text"
         placeholder="Search for a country..."
@@ -43,7 +43,7 @@ function Home() {
         <option value="Europe">Europe</option>
         <option value="Oceania">Oceania</option>
       </select>
-      </div>
+      </div >
       {filteredCountries.length === 0 ? (
         <p className="no-results">No countries found.</p>
       ) : (
