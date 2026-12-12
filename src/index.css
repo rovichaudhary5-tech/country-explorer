@@ -64,3 +64,15 @@ h1{
   text-align: center;
   padding: 40px 24px;
 }
+.card-link{
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.card-link .country-card{
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.card-link:hover .country-card{
+  transform: translateY(-4px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
