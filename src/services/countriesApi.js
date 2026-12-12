@@ -29,3 +29,25 @@ export async function fetchAllCountries() {
 
   return countries
 }
+export async function fetchCountryByCode(code) {
+  const fields =
+    'names.common,names.official,capitals,population,region,subregion,languages,currencies,borders,tlds,codes.alpha_3,flag.url_png,flag.description'
+  const url = `${BASE_URL}/codes.alpha_3/${encodeURIComponent(code)}?response_fields=${fields}`
+
+  const response = await fetch(url, {
+    headers: { Authorization: `Bearer ${API_KEY}` },
+  })
+
+  if (!response.ok) {
+    throw new Error(`Request failed with status ${response.status}`)
+  }
+
+  const json = await response.json()
+  const country = json.data.objects[0]
+
+  if (!country) {
+    throw new Error('Country not found')
+  }
+
+  return country
+}
